@@ -1,0 +1,55 @@
+{
+  "id": "DEPLOY-LOG",
+  "title": "Production Deployment History — orders-api",
+  "type": "deployment_log",
+  "service": "orders-api",
+  "last_updated": "2026-12-01T22:38:00+05:30",
+  "deployments": [
+    {
+      "version": "v2.14.2",
+      "deployed_at": "12 minutes ago (2026-12-01T22:38:00+05:30)",
+      "deployed_by": "ci-deploy-bot",
+      "ticket_id": "OPS-4412",
+      "status": "ACTIVE_DEGRADED",
+      "schema_migration": false,
+      "commit_sha": "9f3c21a",
+      "summary": "Connection pool tuning test for low-memory canary profile accidentally promoted to prod",
+      "config_diff": {
+        "DB_MAX_CONNECTIONS": {
+          "previous": 50,
+          "current": 1
+        },
+        "WORKER_CONCURRENCY": {
+          "previous": 16,
+          "current": 16
+        }
+      }
+    },
+    {
+      "version": "v2.14.1",
+      "deployed_at": "2 days ago (2026-11-29T16:15:00+05:30)",
+      "deployed_by": "release-pipeline",
+      "ticket_id": "OPS-4398",
+      "status": "HEALTHY_BASELINE",
+      "schema_migration": false,
+      "commit_sha": "4b8e10d",
+      "summary": "Routine order validation latency optimization; 48h soak with 99.99% availability",
+      "config_diff": {
+        "DB_MAX_CONNECTIONS": {
+          "previous": 50,
+          "current": 50
+        }
+      }
+    },
+    {
+      "version": "v2.14.0",
+      "deployed_at": "6 days ago (2026-11-25T11:00:00+05:30)",
+      "deployed_by": "release-pipeline",
+      "ticket_id": "OPS-4370",
+      "status": "SUPERSEDED",
+      "schema_migration": false,
+      "commit_sha": "1a7d44e",
+      "summary": "Added idempotency key header propagation for checkout retries"
+    }
+  ]
+}
